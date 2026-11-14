@@ -1,7 +1,7 @@
 package br.com.estudos.sistemafuncionario;
 
 public class Gerente extends Funcionario {
-    private int quantidadeDePessoas;
+    private final int quantidadeDePessoas;
 
     public Gerente(String nome, double salario, int quantidadeDePessoas, String cargo) {
         super(nome, salario, cargo);

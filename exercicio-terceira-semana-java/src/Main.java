@@ -18,7 +18,6 @@ public class Main {
         ListaFuncionarios.add(func2);
         ListaFuncionarios.add(func3);
 
-
         for (Funcionario lf : ListaFuncionarios) {
             System.out.println(lf.getNome());
             lf.calcularBonus(lf.getSalario(), 10);
@@ -42,6 +41,7 @@ public class Main {
         nomeFuncionsariosMap.put(func2.getId(), func2);
         nomeFuncionsariosMap.put(func3.getId(), func3);
         System.out.println(" \n ### Lista somente com nomes ###");
+        // stream com map
         nomeFuncionsariosMap.forEach((chave, nf) -> System.out.println(nf.getNome()));
 
         // sorted

@@ -1,7 +1,7 @@
 package br.com.estudos.sistemafuncionario;
 
 public class Analista extends Funcionario {
-    private String sistemaPrincipal;
+    private final String sistemaPrincipal;
 
     public Analista(String nome, double salario, String sistemaPrincipal, String cargo) {
         super(nome, salario, cargo);

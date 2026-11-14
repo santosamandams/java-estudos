@@ -1,7 +1,7 @@
 package br.com.estudos.sistemafuncionario;
 
 public class Desenvolvedor extends Funcionario {
-    private String linguagemPrincipal;
+    private final String linguagemPrincipal;
 
     public Desenvolvedor(String nome, Double salario, String linguagemPrincipal, String cargo) {
         super(nome, salario, cargo);
