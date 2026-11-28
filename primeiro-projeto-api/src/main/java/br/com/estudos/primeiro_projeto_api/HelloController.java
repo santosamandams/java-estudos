@@ -16,6 +16,4 @@ public class HelloController {
 
     @GetMapping("/api/versao")
     public String version(){ return "Versao 1.0.1";}
-
-
 }
