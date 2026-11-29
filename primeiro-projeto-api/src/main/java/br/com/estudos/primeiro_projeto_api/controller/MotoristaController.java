@@ -2,9 +2,8 @@ package br.com.estudos.primeiro_projeto_api.controller;
 
 import br.com.estudos.primeiro_projeto_api.model.Motorista;
 import br.com.estudos.primeiro_projeto_api.service.MotoristaService;
-import org.apache.coyote.Response;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,7 +21,7 @@ public class MotoristaController {
     }
 
     @PostMapping
-    public ResponseEntity<Motorista> cadastrarMotorista(@RequestBody Motorista motorista) {
+    public ResponseEntity<Motorista> cadastrarMotorista(@Valid @RequestBody Motorista motorista) {
         Motorista motoristaSalvo = service.cadastrarMotorista(motorista);
         return ResponseEntity.status(HttpStatus.CREATED).body(motoristaSalvo);
     }
@@ -42,7 +41,7 @@ public class MotoristaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Motorista> atualizarMotorista(@PathVariable Long id, @RequestBody Motorista motorista) {
+    public ResponseEntity<Motorista> atualizarMotorista(@PathVariable Long id, @Valid @RequestBody Motorista motorista) {
         Optional<Motorista> motoristaOptional = service.atualizarMotorista(id, motorista);
         if (motoristaOptional.isPresent()) {
             return ResponseEntity.status(HttpStatus.OK).body(motoristaOptional.get());

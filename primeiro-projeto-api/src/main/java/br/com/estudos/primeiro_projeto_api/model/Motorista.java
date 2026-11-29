@@ -1,11 +1,15 @@
 package br.com.estudos.primeiro_projeto_api.model;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Motorista extends Pessoa {
+
+    @NotBlank(message = "O numero da CNH é obrigatório")
     private String numeroCnh;
+
+    @NotBlank(message = "A categoria da CNH é obrigatório")
     private String categoriaCnh;
 
     public Motorista() {

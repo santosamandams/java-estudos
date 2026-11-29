@@ -1,6 +1,7 @@
 package br.com.estudos.primeiro_projeto_api.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
@@ -9,9 +10,14 @@ public class Pessoa {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "O nome é obrigatório")
     private String nome;
+
+    @NotBlank(message = "O cpf é obrigatório")
     private String cpf;
+
     private String email;
+
     private String telefone;
 
     public Pessoa(){
