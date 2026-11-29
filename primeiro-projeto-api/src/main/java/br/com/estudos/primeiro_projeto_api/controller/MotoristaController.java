@@ -41,4 +41,21 @@ public class MotoristaController {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Motorista> atualizarMotorista(@PathVariable Long id, @RequestBody Motorista motorista) {
+        Optional<Motorista> motoristaOptional = service.atualizarMotorista(id, motorista);
+        if (motoristaOptional.isPresent()) {
+            return ResponseEntity.status(HttpStatus.OK).body(motoristaOptional.get());
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> excluirMotorista(@PathVariable Long id) {
+        boolean excluido = service.excluirMotorista(id);
+        if (excluido) {
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
 }

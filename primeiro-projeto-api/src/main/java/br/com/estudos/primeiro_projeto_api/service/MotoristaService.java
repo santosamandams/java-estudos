@@ -1,6 +1,7 @@
 package br.com.estudos.primeiro_projeto_api.service;
 
 import br.com.estudos.primeiro_projeto_api.model.Motorista;
+import br.com.estudos.primeiro_projeto_api.model.Pessoa;
 import br.com.estudos.primeiro_projeto_api.repository.MotoristaRepository;
 import org.springframework.stereotype.Service;
 
@@ -28,13 +29,26 @@ public class MotoristaService {
         return repository.findById(id);
     }
 
-    //
-//- POST /api/motoristas — cadastrar motorista (201 Created).
-//            - GET /api/motoristas — listar todos (200 OK).
-//    GET /api/motoristas/(id} - consultar pelo ID (200 OK ou 404 Not Found).
-//PUT /api/motoristas/(id} — atualizar pelo ID (200 OK ou 404 Not Found).
-//        - DELETE /api/motoristas/{id} - excluir pelo ID (204 No Content ou 404 Not Found).
+    public Optional<Motorista> atualizarMotorista(Long id, Motorista dadosNovos) {
+        Optional<Motorista> motoristaOptional = repository.findById(id);
+        if (motoristaOptional.isPresent()) {
+            Motorista motoristaExistente = motoristaOptional.get();
+            motoristaExistente.setNome(dadosNovos.getNome());
+            motoristaExistente.setCpf(dadosNovos.getCpf());
+            motoristaExistente.setEmail(dadosNovos.getEmail());
+            motoristaExistente.setTelefone(dadosNovos.getTelefone());
+            motoristaExistente.setNumeroCnh(dadosNovos.getNumeroCnh());
+            motoristaExistente.setCategoriaCnh(dadosNovos.getCategoriaCnh());
+            return Optional.of(repository.save(motoristaExistente));
+        }
+        return Optional.empty();
+    }
 
-
-
+    public boolean excluirMotorista(Long id) {
+        if (repository.existsById(id)) {
+            repository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
 }
