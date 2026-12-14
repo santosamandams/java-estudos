@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
-public class Pessoa {
+public abstract class Pessoa {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -29,6 +29,15 @@ public class Pessoa {
         this.cpf = cpf;
         this.email = email;
         this.telefone = telefone;
+    }
+
+    public abstract void validarDadosEspecificos();
+
+    public void atualizarContato(String telefone){
+
+    }
+
+    public void atualizarContato(String telefone, String email){
     }
 
     public Long getId() {

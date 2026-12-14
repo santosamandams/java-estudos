@@ -36,4 +36,25 @@ public class Motorista extends Pessoa {
     public void setCategoriaCnh(String categoriaCnh) {
         this.categoriaCnh = categoriaCnh;
     }
+
+    @Override
+    public void validarDadosEspecificos() {
+        validarNumeroCnh();
+        validarCategoriaCnh();
+    }
+
+    private void validarNumeroCnh() {
+        if (numeroCnh == null || numeroCnh.isBlank()) {
+            throw new IllegalArgumentException("Número da CNH é obrigatório.");
+        }
+    }
+
+    private void validarCategoriaCnh() {
+        if (categoriaCnh == null || categoriaCnh.isBlank()) {
+            throw new IllegalArgumentException("Categoria da CNH é obrigatória.");
+        }
+        if (!categoriaCnh.equals("B")) {
+            throw new IllegalArgumentException("Categoria da CNH inválida: esperado 'B', recebido '" + categoriaCnh + "'.");
+        }
+    }
 }
