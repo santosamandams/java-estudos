@@ -25,6 +25,7 @@ public class MotoristaController {
         Motorista motoristaSalvo = service.cadastrarMotorista(motorista);
         return ResponseEntity.status(HttpStatus.CREATED).body(motoristaSalvo);
     }
+
     @GetMapping
     public ResponseEntity<List<Motorista>> listarMotoristas(){
         List<Motorista> listaMotorista = service.listarMotoristas();

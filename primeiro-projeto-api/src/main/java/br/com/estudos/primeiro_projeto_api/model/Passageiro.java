@@ -1,12 +1,22 @@
 package br.com.estudos.primeiro_projeto_api.model;
 
 import jakarta.persistence.Entity;
+import java.time.LocalDateTime;
 
 @Entity
 public class Passageiro extends Pessoa{
     private Integer avaliacao;
+    private LocalDateTime dataCadastro;
 
-    public int getAvaliacao() {
+    public Passageiro(Integer avaliacao, LocalDateTime dataCadastro,Long id, String nome, String cpf, String email, String telefone){
+        super(id,nome,cpf,email,telefone);
+        this.avaliacao = avaliacao;
+        this.dataCadastro = dataCadastro;
+    }
+
+    public Passageiro() {}
+
+    public Integer getAvaliacao() {
         return avaliacao;
     }
 
@@ -14,9 +24,12 @@ public class Passageiro extends Pessoa{
         this.avaliacao = avaliacao;
     }
 
-    public Passageiro(Integer avaliacao, Long id, String nome, String cpf, String email, String telefone){
-        super(id,nome,cpf,email,telefone);
-        this.avaliacao = avaliacao;
+    public LocalDateTime getDataCadastro() {
+        return dataCadastro;
+    }
+
+    public void setDataCadastro(LocalDateTime dataCadastro) {
+        this.dataCadastro = dataCadastro;
     }
 
     @Override

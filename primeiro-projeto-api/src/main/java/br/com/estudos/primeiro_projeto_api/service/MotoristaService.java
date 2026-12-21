@@ -17,8 +17,8 @@ public class MotoristaService {
     }
 
     public Motorista cadastrarMotorista(Motorista motorista) {
+        motorista.validarDadosEspecificos();
         return repository.save(motorista);
-
     }
 
     public List<Motorista> listarMotoristas(){

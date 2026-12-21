@@ -2,13 +2,14 @@ spring:
   application:
     name: primeiro-projeto-api
   datasource:
-    url: jdbc:h2:mem:motoristasdb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: ''
+    url: jdbc:postgresql://localhost:5432/cadastro
+    username: amandasantos
+    password:
+    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update
-  h2:
-    console:
-      enabled: true
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
