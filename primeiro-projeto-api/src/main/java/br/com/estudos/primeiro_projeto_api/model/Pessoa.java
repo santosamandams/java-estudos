@@ -13,7 +13,8 @@ public abstract class Pessoa {
     @NotBlank(message = "O nome é obrigatório")
     private String nome;
 
-    @NotBlank(message = "O cpf é obrigatório")
+    @Column(nullable = false, unique = true, length = 11)
+    @NotBlank(message = "O CPF é obrigatório")
     private String cpf;
 
     private String email;
